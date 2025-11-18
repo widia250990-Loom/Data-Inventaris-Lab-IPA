@@ -1,0 +1,340 @@
+/* --- 1. Gaya Umum & Background Doodle (Estetik & Hijau Muda) --- */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    color: #333;
+    /* Warna Background Hijau Muda Lembut */
+    background-color: #f6fff6; 
+    /* Gambar Doodle Alat Lab (Simulasi SVG) */
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'><path fill='rgba(0,128,0,0.05)' d='M0 0h100v100H0z'/><circle fill='rgba(0,128,0,0.1)' cx='25' cy='25' r='6'/><rect fill='rgba(0,128,0,0.08)' x='60' y='15' width='12' height='25' rx='3'/><path fill='rgba(0,128,0,0.12)' d='M35 70l6-12h12l6 12z'/></svg>");
+    background-repeat: repeat;
+}
+
+.header {
+    background-color: #90ee90; /* Hijau cerah untuk header */
+    color: #004d00;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+    margin: 0;
+    font-size: 1.6em; 
+    font-weight: 700;
+}
+
+.container {
+    padding: 20px;
+    display: flex;
+    gap: 30px;
+    max-width: 1400px; 
+    margin: 25px auto;
+}
+
+.card {
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+}
+
+/* --- 2. Gaya Search Bar --- */
+.search-box {
+    display: flex;
+    align-items: center;
+}
+
+#searchInput {
+    padding: 7px;
+    border: 2px solid #ddd;
+    border-radius: 8px 0 0 8px;
+    width: 200px;
+    font-size: 1em;
+    transition: border-color 0.3s;
+}
+
+#searchButton {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 7px 12px;
+    border-radius: 0 8px 8px 0;
+    cursor: pointer;
+    font-size: 1em;
+    transition: background-color 0.2s;
+}
+
+/* --- 3. Gaya Input dan Form --- */
+.input-section {
+    flex: 1; 
+    min-width: 320px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #004d00;
+}
+
+input[type="text"], input[type="number"], textarea, input[type="file"] {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-sizing: border-box;
+    transition: border-color 0.3s;
+}
+
+.form-group-flex {
+    display: flex;
+    gap: 15px;
+}
+
+.preview-text {
+    font-style: italic;
+    color: #888;
+    font-size: 0.85em;
+}
+
+#tombolTambah, #tombolBatalEdit {
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1em;
+    margin-top: 15px;
+    transition: all 0.2s;
+}
+
+#tombolTambah {
+    width: 100%;
+    background-color: #28a745; 
+    color: white;
+}
+
+#tombolBatalEdit {
+    background-color: #6c757d; 
+    width: 100%;
+    color: white;
+}
+
+.hidden-btn {
+    display: none; 
+}
+
+/* --- 4. Gaya Tabel Tampilan Data --- */
+.table-section {
+    flex: 4; 
+}
+
+h2 {
+    color: #007bff;
+    margin-top: 0;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+}
+
+.table-scroll {
+    overflow-x: auto; 
+    margin-top: 15px;
+}
+
+#inventoryTable {
+    width: 100%;
+    min-width: 900px; 
+    border-collapse: separate;
+    border-spacing: 0 10px; 
+    font-size: 0.95em; 
+}
+
+#inventoryTable th, #inventoryTable td {
+    padding: 12px; 
+    text-align: left;
+    vertical-align: middle;
+    border: none; 
+}
+
+#inventoryTable th {
+    background-color: #e9ecef;
+    color: #333;
+    font-weight: 700;
+}
+
+#inventoryTable tbody tr {
+    background-color: #ffffff;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    border-radius: 8px;
+    transition: background-color 0.3s;
+}
+
+#inventoryTable tbody tr:hover {
+    background-color: #f0f8ff; 
+}
+
+/* --- Kolom Khusus (PENYESUAIAN LEBAR) --- */
+.col-gambar { 
+    width: 8%; 
+    text-align: center; 
+}
+.col-kelompok { 
+    width: 20%; /* Dipersempit agar lebih dekat ke Nama Alat/Bahan */
+}
+.col-nama {
+    width: 50%; /* Tetap, menampung nama alat */
+}
+.col-keterangan { 
+    width: 100%; /* Diperlebar agar deskripsi lebih luas */
+}
+.col-aksi { 
+    width: 3%; 
+    text-align: center;
+}
+
+.storage-note {
+    font-size: 0.9em;
+    color: #008000;
+    margin-top: 0;
+    font-style: italic;
+}
+
+/* --- 5. Gaya Tombol Aksi (Tombol Bertumpuk) --- */
+.action-btn-group {
+    display: flex;
+    flex-direction: column; 
+    gap: 5px; 
+    align-items: center; 
+}
+
+/* Gaya Seragam untuk Edit dan Hapus */
+.action-btn, .edit-btn {
+    padding: 1px 4px; 
+    border-radius: 4px; 
+    cursor: pointer;
+    font-size: 0.8em; 
+    transition: background-color 0.2s;
+    width: 100%; 
+    text-align: center;
+}
+
+.edit-btn {
+    background-color: #ffc107; 
+    color: #333;
+}
+.action-btn { 
+    background-color: #dc3545; 
+    color: white;
+}
+
+/* Gaya Tombol Gambar */
+.view-image-btn { 
+    background-color: #007bff;
+    color: white;
+    width: auto; 
+    display: inline-block;
+    text-align: center;
+    padding: 2px 5px; 
+    border-radius: 4px; 
+    font-size: 0.8em; 
+    transition: background-color 0.2s;
+}
+.view-image-btn:hover { background-color: #0056b3; }
+
+
+/* --- 6. Gaya Footer Hak Cipta --- */
+.footer {
+    background-color: #90ee90; 
+    color: #004d00;
+    text-align: center;
+    padding: 15px 0;
+    margin-top: 40px; 
+    border-top: 1px solid #70db70;
+    font-size: 0.9em;
+    width: 100%;
+}
+
+/* --- 7. Gaya Modal (Popup) Baru --- */
+.modal {
+    display: none; 
+    position: fixed; 
+    z-index: 2000; 
+    padding-top: 60px; 
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto; 
+    background-color: rgba(0,0,0,0.9); 
+}
+
+.modal-content {
+    margin: auto;
+    display: block;
+    width: 90%;
+    max-width: 900px;
+    max-height: 80vh; 
+    object-fit: contain; 
+}
+
+.caption {
+    margin: auto;
+    display: block;
+    width: 80%;
+    max-width: 700px;
+    text-align: center;
+    color: #ccc;
+    padding: 15px 0;
+    font-size: 1.2em;
+}
+
+.close {
+    position: absolute;
+    top: 15px;
+    right: 35px;
+    color: #f1f1f1;
+    font-size: 40px;
+    font-weight: bold;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+/* Animasi Zoom pada Modal */
+.modal-content, #caption {
+    animation-name: zoom;
+    animation-duration: 0.6s;
+}
+
+@keyframes zoom {
+    from {transform:scale(0)} 
+    to {transform:scale(1)}
+}
+
+/* --- Media Queries (Responsif) --- */
+@media (max-width: 1100px) {
+    .container {
+        flex-direction: column;
+    }
+    .header {
+        flex-direction: column;
+        gap: 10px;
+        padding-bottom: 15px;
+    }
+    .search-box {
+        width: 100%;
+    }
+    #searchInput {
+        width: 100%;
+    }
+    .modal-content {
+        width: 95%;
+    }
+}

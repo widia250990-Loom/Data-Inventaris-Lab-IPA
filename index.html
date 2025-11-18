@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventaris Laboratorium IPA MAN 2 OKU SELATAN</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="header">
+        <h1>Peralatan dan Bahan-Bahan di Laboratorium IPA MAN 2 OKU SELATAN 🧪</h1>
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Cari Alat/Bahan...">
+            <button id="searchButton" title="Cari"><i class="fas fa-search"></i></button>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="input-section card">
+            <h2>Input Data Inventaris Baru</h2>
+            <form id="inputForm">
+                <input type="hidden" id="editingId" value="0">
+                
+                <div class="form-group">
+                    <label for="kelompokAlat">Kelompok Alat/Bahan:</label>
+                    <input type="text" id="kelompokAlat" required placeholder="Cth: Alat Gelas, Bahan Kimia, Alat Ukur">
+                </div>
+                <div class="form-group">
+                    <label for="namaAlat">Nama Alat/Bahan:</label>
+                    <input type="text" id="namaAlat" required placeholder="Cth: Mikroskop, HCl, Erlenmeyer">
+                </div>
+                <div class="form-group">
+                    <label for="ukuran">Ukuran (Pisahkan dengan koma jika lebih dari satu):</label>
+                    <input type="text" id="ukuran" placeholder="Cth: 250mL, 100mL, 50mL">
+                </div>
+
+                <div class="form-group">
+                    <label for="fileGambar">Upload Gambar Alat (Max 1MB):</label>
+                    <input type="file" id="fileGambar" accept="image/*">
+                    <p id="gambarPreview" class="preview-text">*Abaikan ini jika mode edit dan gambar tidak ingin diubah.</p>
+                </div>
+                <div class="form-group-flex">
+                    <div class="form-group" style="flex: 1;">
+                        <label for="jumlah">Jumlah Total:</label>
+                        <input type="number" id="jumlah" min="1" required>
+                    </div>
+                    <div class="form-group" style="flex: 2; margin-left: 20px;">
+                        <label for="keterangan">Keterangan (Kondisi/Lokasi):</label>
+                        <textarea id="keterangan" placeholder="Cth: Baik, Lemari A, Pecah Belah"></textarea>
+                    </div>
+                </div>
+                
+                <button type="submit" id="tombolTambah"><i class="fas fa-plus-circle"></i> Tambah Data</button>
+                <button type="button" id="tombolBatalEdit" class="hidden-btn" onclick="cancelEdit()"><i class="fas fa-times-circle"></i> Batal Edit</button>
+            </form>
+        </div>
+
+        <div class="table-section card">
+            <h2>Daftar Inventaris Saat Ini</h2>
+            <p class="storage-note">Data tersimpan permanen di *browser* Anda.</p>
+            <div class="table-scroll">
+                <table id="inventoryTable">
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th class="col-gambar">Gambar</th> 
+                            <th class="col-kelompok">Kelompok</th>
+                            <th>Nama Alat/Bahan</th>
+                            <th>Ukuran</th>
+                            <th>Jumlah</th>
+                            <th class="col-keterangan">Keterangan</th>
+                            <th class="col-aksi">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="inventoryBody">
+                        </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    
+    <footer class="footer">
+        <p>© 2025 Laboratorium MAN 2 OKU SELATAN</p>
+    </footer>
+
+    <div id="imageModal" class="modal" onclick="closeModal()">
+        <span class="close">&times;</span>
+        <img class="modal-content" id="img01">
+        <div id="caption" class="caption"></div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
